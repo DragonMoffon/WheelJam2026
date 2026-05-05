@@ -1,0 +1,6 @@
+[project]
+name = "alchemy-wheeljam2026"
+readme = "README.md"
+version = "0.0"
+requires-python = "==3.14.0"
+dependencies = ["arcade"]

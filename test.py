@@ -1,9 +1,7 @@
 from random import randint
 
-import numpy as np
-
-from wheel.wheel import Wheel
-from wheel.ansi import ANSI
+from alchemy.engine.wheel import Wheel
+from alchemy.ansi import ANSI
 
 
 def render_state(wheel):

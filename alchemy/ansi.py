@@ -12,120 +12,81 @@ class ANSI:
     # CSI commands (1)
     CURSOR_UP = ESCAPE + "[A"
     CUU = CURSOR_UP
-
     @classmethod
-    def CURSOR_UP_N(cls, n: int = 1):
-        return cls.ESCAPE + f"[{n}A"
-
+    def CURSOR_UP_N(cls, n: int = 1): return cls.ESCAPE + f"[{n}A"
     CUU_N = CURSOR_UP_N
 
     CURSOR_DOWN = ESCAPE + "[B"
     CUD = CURSOR_DOWN
-
     @classmethod
-    def CURSOR_DOWN_N(cls, n: int = 1):
-        return cls.ESCAPE + f"[{n}B"
-
+    def CURSOR_DOWN_N(cls, n: int = 1): return cls.ESCAPE + f"[{n}B"
     CUD_N = CURSOR_DOWN_N
 
     CURSOR_FORWARD = ESCAPE + "[C"
     CUF = CURSOR_FORWARD
-
     @classmethod
-    def CURSOR_FORWARD_N(cls, n: int = 1):
-        return cls.ESCAPE + f"[{n}C"
-
+    def CURSOR_FORWARD_N(cls, n: int = 1): return cls.ESCAPE + f"[{n}C"
     CUF_N = CURSOR_FORWARD_N
 
     CURSOR_BACK = ESCAPE + "[D"
     CUB = CURSOR_BACK
-
     @classmethod
-    def CURSOR_BACK_N(cls, n: int = 1):
-        return cls.ESCAPE + f"[{n}D"
-
+    def CURSOR_BACK_N(cls, n: int = 1): return cls.ESCAPE + f"[{n}D"
     CUB_N = CURSOR_BACK_N
 
     CURSOR_NEXT_LINE = ESCAPE + "[E"
     CNL = CURSOR_NEXT_LINE
-
     @classmethod
-    def CURSOR_NEXT_LINE_N(cls, n: int = 1):
-        return cls.ESCAPE + f"[{n}E"
-
+    def CURSOR_NEXT_LINE_N(cls, n: int = 1): return cls.ESCAPE + f"[{n}E"
     CNL_N = CURSOR_NEXT_LINE_N
 
     CURSOR_PREVIOUS_LINE = ESCAPE + "[F"
     CPL = CURSOR_PREVIOUS_LINE
-
     @classmethod
-    def CURSOR_PREVIOUS_LINE_N(cls, n: int = 1):
-        return cls.ESCAPE + f"[{n}F"
-
+    def CURSOR_PREVIOUS_LINE_N(cls, n: int = 1): return cls.ESCAPE + f"[{n}F"
     CPL_N = CURSOR_PREVIOUS_LINE_N
 
     CURSOR_HORIZONTAL_ABSOLUTE = ESCAPE + "[G"
     CHA = CURSOR_HORIZONTAL_ABSOLUTE
-
     @classmethod
-    def CURSOR_HORIZONTAL_ABSOLUTE_N(cls, n: int = 1):
-        return cls.ESCAPE + f"[{n}G"
-
+    def CURSOR_HORIZONTAL_ABSOLUTE_N(cls, n: int = 1): return cls.ESCAPE + f"[{n}G"
     CHA_N = CURSOR_HORIZONTAL_ABSOLUTE_N
 
     CURSOR_POSITION = ESCAPE + "[H"
     CUP = CURSOR_POSITION
-
     @classmethod
-    def CURSOR_POSITION_NM(cls, n: int = 1, m: int = 1):
-        return cls.ESCAPE + f"[{n};{m}H"
-
+    def CURSOR_POSITION_NM(cls, n: int = 1, m: int = 1): return cls.ESCAPE + f"[{n};{m}H"
     CUP_NM = CURSOR_POSITION_NM
 
     ERASE_IN_DISPLAY = ESCAPE + "[J"
     CLEAR = ESCAPE + "[2J" + CURSOR_POSITION
     ED = ERASE_IN_DISPLAY
-
     @classmethod
-    def ERASE_IN_DISPLAY_N(cls, n: int = 0):
-        return cls.ESCAPE + f"[{n}J"
-
+    def ERASE_IN_DISPLAY_N(cls, n: int = 0): return cls.ESCAPE + f"[{n}J"
     ED_N = ERASE_IN_DISPLAY_N
 
     ERASE_IN_LINE = ESCAPE + "[K"
     EL = ERASE_IN_LINE
-
     @classmethod
-    def ERASE_IN_LINE_N(cls, n: int = 0):
-        return cls.ESCAPE + f"[{n}K"
-
+    def ERASE_IN_LINE_N(cls, n: int = 0): return cls.ESCAPE + f"[{n}K"
     EL_N = ERASE_IN_LINE_N
 
     SCROLL_UP = ESCAPE + "[S"
     SU = SCROLL_UP
-
     @classmethod
-    def SCROLL_UP_N(cls, n: int = 1):
-        return cls.ESCAPE + f"[{n}S"
-
+    def SCROLL_UP_N(cls, n: int = 1): return cls.ESCAPE + f"[{n}S"
     SU_N = SCROLL_UP_N
 
     SCROLL_DOWN = ESCAPE + "[T"
     SD = SCROLL_DOWN
-
     @classmethod
-    def SCROLL_DOWN_N(cls, n: int = 1):
-        return cls.ESCAPE + f"[{n}T"
-
+    def SCROLL_DOWN_N(cls, n: int = 1): return cls.ESCAPE + f"[{n}T"
     SD_N = SCROLL_DOWN_N
 
     HORIZONTAL_VERTICAL_POSITION = ESCAPE + "[f"
     HVP = HORIZONTAL_VERTICAL_POSITION
-
     @classmethod
-    def HORIZONTAL_VERTICAL_POSITION_NM(cls, n: int = 1, m: int = 1):
-        return cls.ESCAPE + f"[{n};{m}f"
-
+    def HORIZONTAL_VERTICAL_POSITION_NM(cls, n: int = 1, m: int = 1): return cls.ESCAPE + f"[{n};{m}f"
     HVP_NM = HORIZONTAL_VERTICAL_POSITION_NM
 
     AUX_PORT_ON = ESCAPE + "[5i"
@@ -135,9 +96,7 @@ class ANSI:
 
     # Select Graphic Rendition
     @classmethod
-    def SELECT_GRAPHIC_RENDITION(cls, *n: int):
-        return cls.ESCAPE + "[" + ";".join(str(c) for c in n) + "m"
-
+    def SELECT_GRAPHIC_RENDITION(cls, *n: int): return cls.ESCAPE + "[" + ";".join(str(c) for c in n) + "m"
     SGR = SELECT_GRAPHIC_RENDITION
     RESET = ESCAPE + "[0m"
 
@@ -197,14 +156,10 @@ class ANSI:
     FOREGROUND_BRIGHT_YELLOW = ESCAPE + "[95"
     FOREGROUND_BRIGHT_CYAN = ESCAPE + "[96m"
     FOREGROUND_BRIGHT_WHITE = ESCAPE + "[97m"
-
     @classmethod
-    def FOREGROUND_N(cls, n: int = 0):
-        return cls.ESCAPE + f"[38;5;{n}m"
-
+    def FOREGROUND_N(cls, n: int = 0): return cls.ESCAPE + f"[38;5;{n}m"
     @classmethod
-    def FOREGROUND_RGB(cls, r: int = 0, g: int = 0, b: int = 0):
-        return cls.ESCAPE + f"[38;2;{r};{g};{b}m"
+    def FOREGROUND_RGB(cls, r: int = 0, g: int = 0, b: int = 0): return cls.ESCAPE + f"[38;2;{r};{g};{b}m"
 
     BACKGROUND_DEFAULT = ESCAPE + "[49m"
     BACKGROUND_BLACK = ESCAPE + "[40m"
@@ -223,33 +178,23 @@ class ANSI:
     BACKGROUND_BRIGHT_YELLOW = ESCAPE + "[105"
     BACKGROUND_BRIGHT_CYAN = ESCAPE + "[106m"
     BACKGROUND_BRIGHT_WHITE = ESCAPE + "[107m"
-
     @classmethod
-    def BACKGROUND_N(cls, n: int = 0):
-        return cls.ESCAPE + f"[48;5;{n}m"
-
+    def BACKGROUND_N(cls, n: int = 0): return cls.ESCAPE + f"[48;5;{n}m"
     @classmethod
-    def BACKGROUND_RGB(cls, r: int = 0, g: int = 0, b: int = 0):
-        return cls.ESCAPE + f"[48;2;{r};{g};{b}m"
+    def BACKGROUND_RGB(cls, r: int = 0, g: int = 0, b: int = 0): return cls.ESCAPE + f"[48;2;{r};{g};{b}m"
 
     UNDERLINE = ESCAPE + "[4m"
     DOUBLE_UNDERLINE = ESCAPE + "[21"
     NOT_UNDERLINE = ESCAPE + "[24"
     UNDERLINE_DEFAULT = ESCAPE + "[59m"
-
     @classmethod
-    def UNDERLINE_COLOR_N(cls, n: int = 0):
-        return cls.ESCAPE + f"[58;5;{n}"
-
+    def UNDERLINE_COLOR_N(cls, n: int = 0): return cls.ESCAPE + f"[58;5;{n}"
     @classmethod
-    def UNDERLINE_COLOR_RGB(cls, r: int = 0, g: int = 0, b: int = 0):
-        return cls.ESCAPE + f"[58;2;{r};{g};{b}m"
+    def UNDERLINE_COLOR_RGB(cls, r: int = 0, g: int = 0, b: int = 0): return cls.ESCAPE + f"[58;2;{r};{g};{b}m"
 
     DEFAULT_FONT = ESCAPE + "[10m"
-
     @classmethod
-    def FONT_N(cls, n: int = 0):
-        return cls.ESCAPE + f"[{n + 10}m"
+    def FONT_N(cls, n: int = 0): return cls.ESCAPE + f"[{n+10}m"
 
     @classmethod
     def RENDER(cls, code: str, text: str):
