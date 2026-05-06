@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-
+from random import sample
 
 type Modifiers = tuple[float, float, float, float, float]
 
@@ -25,7 +25,7 @@ class Ingredient:
 @dataclass
 class InventoryItem:
     ingredient: Ingredient  # What ingredient is this?
-    store: float  # How much is in stock?
+    store: float  # How much do we have?
     contaminant: Ingredient | None = None  # What is contaminating the primary ingredient
     purity: float = 1.0  # What percent of the item is actually
     identified: bool = False  # Is the contaminant known?
@@ -54,21 +54,22 @@ class ArcaneRetort:
 
     def __init__(
         self,
-        stock: tuple[InventoryItem, ...],
-        base: Modifiers,
+        supplies: tuple[InventoryItem, ...],
+        base: Modifiers = (0.0, 0.0, 0.0, 0.0, 0.0),
         doses: tuple[float, ...] | None = None,
         scale: float = 1.0,
     ) -> None:
-        self._count: int = len(stock) + 1
+        self.count: int = len(supplies) + 1
+        self.rotations: int = 0
 
-        self.stock: tuple[InventoryItem, ...] = stock
+        self.supplies: tuple[InventoryItem, ...] = supplies
         self.result: Modifiers = base
         self.volume: float = 0.0
 
-        self.actions: list[bool] = [False] * self._count
+        self.actions: list[bool] = [False] * self.count
 
         if doses is None:
-            doses = tuple(i / (self._count - 1) for i in range(self._count))
+            doses = tuple(i / (self.count - 1) for i in range(self.count))
         self.doses: tuple[float, ...] = doses
         self.scale: float = scale
 
@@ -77,12 +78,17 @@ class ArcaneRetort:
         return all(self.actions)
 
     def reset_actions(self):
-        self.actions = [False] * self._count
+        self.rotations = 0
+        self.actions = [False] * self.count
+
+    def shuffle_doses(self):
+        self.doses = tuple(sample(self.doses, len(self.doses)))
 
     def rotate(self, amount: int = 1) -> bool:
-        amount = amount % self._count
-        if self._count <= 1 or amount == 0:
+        amount = amount % self.count
+        if self.count <= 1 or amount == 0:
             return False  # can only rotate 2 or more items, and skip no rotations
+        self.rotations += 1
 
         # When amount is greater than zero the first value(s) are moved to the end.
         # When amount is less than zero the last value(s) are moved to the start.
@@ -90,11 +96,14 @@ class ArcaneRetort:
         return True  # Successfully rotated Wheel
 
     def select(self, idx: int, force: bool = False, rotations: int = 1) -> bool:
-        if self._count <= idx or idx < 0:
+        if self.count <= idx or idx < 0:
             return False  # The idx is not valid
         if self.actions[idx] and not force:
             return False  # The action has already been taken.
         self.actions[idx] = True
+
+        # TODO: track and manage how much is in stock
+        # TODO: track the volume of potion
 
         dose = self.doses[idx]
         self.rotate(rotations)
@@ -116,7 +125,7 @@ class ArcaneRetort:
             return True
 
         dose = dose * self.scale  # can only apply scale after water computation
-        ingredient = self.stock[idx - 1].modifiers  # idx 0 is distilled aqua so sub 1 idx
+        ingredient = self.supplies[idx - 1].modifiers  # idx 0 is distilled aqua so sub 1 idx
         self.result = (
             max(0.0, self.result[0] + dose * ingredient[0]),
             max(0.0, self.result[1] + dose * ingredient[1]),
