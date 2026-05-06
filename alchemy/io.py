@@ -14,3 +14,11 @@ def load_ingredients(path: Path | str) -> tuple[Ingredient, ...]:
 def dump_ingredients(ingredients: tuple[Ingredient, ...], path: Path | str):
     with open(path, "wt") as fp:
         json.dump(tuple(asdict(ingredient) for ingredient in ingredients), fp, indent=2)
+
+
+def load_shop(self):
+    pass
+
+
+def dump_shop(self):
+    pass
