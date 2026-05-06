@@ -1,0 +1,32 @@
+[
+  {
+    "name": "ingredient1",
+    "price": 1,
+    "icon": "",
+    "vitalise": 0.0,
+    "charm": 0.0,
+    "dampen": 0.0,
+    "decay": 0.0,
+    "infuse": 0.0
+  },
+  {
+    "name": "ingredient2",
+    "price": 2,
+    "icon": "",
+    "vitalise": 0.0,
+    "charm": 0.0,
+    "dampen": 0.0,
+    "decay": 0.0,
+    "infuse": 0.0
+  },
+  {
+    "name": "ingredient3",
+    "price": 3,
+    "icon": "",
+    "vitalise": 0.0,
+    "charm": 0.0,
+    "dampen": 0.0,
+    "decay": 0.0,
+    "infuse": 0.0
+  }
+]
