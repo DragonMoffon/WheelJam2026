@@ -1,4 +1,8 @@
 class Wheel:
+    """
+    Reference Wheel Implementation
+    """
+
     def __init__(
         self,
         preferences: tuple[float, ...],
