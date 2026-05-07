@@ -1,5 +1,4 @@
 from math import cos, sin, atan2, pi
-import re
 
 from arcade import View as ArcadeView, draw_circle_filled, draw_circle_outline, draw_text
 
