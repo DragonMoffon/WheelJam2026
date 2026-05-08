@@ -112,9 +112,9 @@ class ArcaneRetort:
             # dilution means that for 100% dilution we get 1 part water to 1 part potion
             # 50% dilution means 1 part water to 2 part potion.
             # Like bread hydration.
-            # we could treat 75% as 3:4 which is 1:4/3 -> 1:1.3333 -> 1:1/dose
-            # and the dilution amount is potion part / total of ratio so 1/dose / (1 + 1/dose)
-            dilution = (1 / dose) / (1 + 1 / dose)
+            # we could treat 75% as 3:4 which is 3/4:1 -> 0.75:1 -> dose:1
+            # and the dilution amount is water part / total of ratio so 1 / (1 + dose)
+            dilution = 1 / (1 + dose)
             self.result = (
                 self.result[0] * dilution,
                 self.result[1] * dilution,
